@@ -186,13 +186,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     </div>
 
 
-<!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-5CMGVFJ5');</script>
-<!-- End Google Tag Manager -->
+
 
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
@@ -2309,11 +2303,9 @@ footer {
                         <p id="popupPositionText"></p>
                     </div>
 
-                    <!--<button id="popupWhatsappBtn" class="btn-whatsapp-popup" onclick="sendPlantToWhatsApp()"> -->
-                    <button id="popupWhatsappBtn" class="btn-whatsapp-popup" onclick="https://wa.me/5551998111078?text=Gostaria%20de%20saber%20mais%20sobre%20o%20Varandas%20Trend%20Living">
-                        
+                    <a id="popupWhatsappBtn" class="btn-whatsapp-popup" href="https://wa.me/5551998111078?text=Gostaria%20de%20saber%20mais%20sobre%20o%20Varandas%20Trend%20Living" target="_blank" rel="noopener noreferrer">
                         <i class="fab fa-whatsapp"></i> Gostei deste! Quero mais informações
-                    </button>
+                    </a>
                 </div>
             </div>
         </div>
@@ -2438,6 +2430,8 @@ footer {
     }
 
     .btn-whatsapp-popup {
+        box-sizing: border-box;
+        text-decoration: none;
         background: #25D366;
         color: white;
         border: none;
@@ -2557,6 +2551,16 @@ footer {
         
         if (!data) return;
         
+        // Um link real permite a medição otimizada de cliques externos no GA4.
+        const plantWhatsApp = document.getElementById('popupWhatsappBtn');
+        const message = [
+            'Olá! Vi esta planta do Varandas Trend Living e me interessei:',
+            data.title,
+            ...data.features.map(feature => '- ' + feature),
+            data.positionText,
+            'Gostaria de receber mais informações sobre valores e disponibilidade.'
+        ].join('\n');
+        if (plantWhatsApp) plantWhatsApp.href = 'https://wa.me/5551998111078?text=' + encodeURIComponent(message);
         document.getElementById('popupTitle').innerHTML = data.title;
         document.getElementById('popupPlantImage').src = data.image;
         document.getElementById('popupPlantImage').alt = data.title;
@@ -2878,7 +2882,7 @@ footer {
     </section>
 
     <!-- WhatsApp Button -->
-    <a onclick="window.open(wamesend(), '_blank')" class="whatsapp-button" target="_blank">
+    <a href="https://wa.me/5551998111078?text=Gostaria%20de%20saber%20mais%20sobre%20o%20Varandas%20Trend%20Living" class="whatsapp-button" target="_blank" rel="noopener noreferrer" aria-label="Falar com especialista pelo WhatsApp">
         <i class="fab fa-whatsapp"></i>
     </a>
 
@@ -2944,8 +2948,7 @@ footer {
         </div>
     </div>
 
-    <!-- Google Tag Manager (noscript) -->
-    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5CMGVFJ5" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
 
 <!-- Popup Tour 360 com Loading -->
 <div id="tour360Popup" class="tour360-popup">
